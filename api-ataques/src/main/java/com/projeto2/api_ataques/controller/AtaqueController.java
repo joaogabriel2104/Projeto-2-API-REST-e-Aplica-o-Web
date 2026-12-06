@@ -2,6 +2,7 @@ package com.projeto2.api_ataques.controller;
 
 import com.projeto2.api_ataques.dto.AtaqueFiltro;
 import com.projeto2.api_ataques.dto.AtaqueRequest;
+import com.projeto2.api_ataques.dto.PaginaResposta;
 import com.projeto2.api_ataques.model.AtaqueCibernetico;
 import com.projeto2.api_ataques.repository.EstatisticaPorTipo;
 import com.projeto2.api_ataques.service.AtaqueService;
@@ -41,7 +42,7 @@ public class AtaqueController {
     }
 
     @GetMapping
-    public Page<AtaqueCibernetico> buscarComFiltros(
+    public PaginaResposta<AtaqueCibernetico> buscarComFiltros(
             @RequestParam(name = "attackType", required = false) String attackType,
             @RequestParam(name = "protocol", required = false) String protocol,
             @RequestParam(name = "severityLevel", required = false) String severityLevel,
@@ -64,7 +65,15 @@ public class AtaqueController {
                 maxAnomalyScore,
                 timestampFrom,
                 timestampTo);
-        return service.buscarComFiltros(filtro, pageable);
+        Page<AtaqueCibernetico> pagina = service.buscarComFiltros(filtro, pageable);
+        return new PaginaResposta<>(
+                pagina.getContent(),
+                pagina.getNumber(),
+                pagina.getSize(),
+                pagina.getTotalElements(),
+                pagina.getTotalPages(),
+                pagina.isFirst(),
+                pagina.isLast());
     }
 
     @GetMapping("/admin/acesso")

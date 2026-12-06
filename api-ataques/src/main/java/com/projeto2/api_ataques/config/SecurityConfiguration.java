@@ -38,6 +38,7 @@ public class SecurityConfiguration {
                                         messageSource.getMessage("error.message.forbidden", null, request.getLocale()))))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/", "/index.html", "/styles.css", "/app.js", "/admin.js", "/favicon.ico").permitAll()
+                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/ataques/admin/acesso").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/ataques", "/api/ataques/**")
                         .hasAnyRole("USER", "ADMIN")
