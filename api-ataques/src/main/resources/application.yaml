@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: api-ataques
+  datasource:
+    url: jdbc:postgresql://localhost:5433/cyber_attacks
+    username: postgres
+    password: host
