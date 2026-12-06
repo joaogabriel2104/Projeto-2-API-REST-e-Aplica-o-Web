@@ -14,3 +14,11 @@ spring:
   sql:
     init:
       mode: always
+app:
+  security:
+    reader:
+      username: ${API_READ_USERNAME:leitor}
+      password: ${API_READ_PASSWORD:leitura123}
+    admin:
+      username: ${API_ADMIN_USERNAME:admin}
+      password: ${API_ADMIN_PASSWORD:admin123}
