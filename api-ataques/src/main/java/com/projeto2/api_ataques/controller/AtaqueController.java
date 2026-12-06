@@ -3,9 +3,14 @@ package com.projeto2.api_ataques.controller;
 import com.projeto2.api_ataques.dto.AtaqueFiltro;
 import com.projeto2.api_ataques.dto.AtaqueRequest;
 import com.projeto2.api_ataques.model.AtaqueCibernetico;
+import com.projeto2.api_ataques.repository.EstatisticaPorTipo;
 import com.projeto2.api_ataques.service.AtaqueService;
 import java.time.LocalDateTime;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,7 +33,7 @@ public class AtaqueController {
     }
 
     @GetMapping
-    public List<AtaqueCibernetico> buscarComFiltros(
+    public Page<AtaqueCibernetico> buscarComFiltros(
             @RequestParam(name = "attackType", required = false) String attackType,
             @RequestParam(name = "protocol", required = false) String protocol,
             @RequestParam(name = "severityLevel", required = false) String severityLevel,
@@ -38,7 +43,8 @@ public class AtaqueController {
             @RequestParam(name = "minAnomalyScore", required = false) Double minAnomalyScore,
             @RequestParam(name = "maxAnomalyScore", required = false) Double maxAnomalyScore,
             @RequestParam(name = "timestampFrom", required = false) LocalDateTime timestampFrom,
-            @RequestParam(name = "timestampTo", required = false) LocalDateTime timestampTo) {
+            @RequestParam(name = "timestampTo", required = false) LocalDateTime timestampTo,
+            @PageableDefault(size = 20, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
         AtaqueFiltro filtro = new AtaqueFiltro(
                 attackType,
                 protocol,
@@ -50,7 +56,12 @@ public class AtaqueController {
                 maxAnomalyScore,
                 timestampFrom,
                 timestampTo);
-        return service.buscarComFiltros(filtro);
+        return service.buscarComFiltros(filtro, pageable);
+    }
+
+    @GetMapping("/estatisticas/tipos")
+    public List<EstatisticaPorTipo> estatisticasPorTipo() {
+        return service.contarPorTipoDeAtaque();
     }
 
     @GetMapping("/{id}")

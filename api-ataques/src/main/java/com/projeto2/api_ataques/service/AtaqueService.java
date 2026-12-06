@@ -5,7 +5,10 @@ import com.projeto2.api_ataques.dto.AtaqueRequest;
 import com.projeto2.api_ataques.model.AtaqueCibernetico;
 import com.projeto2.api_ataques.repository.AtaqueRepository;
 import com.projeto2.api_ataques.repository.AtaqueSpecifications;
+import com.projeto2.api_ataques.repository.EstatisticaPorTipo;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -32,7 +35,7 @@ public class AtaqueService {
     }
 
     @Transactional(readOnly = true)
-    public List<AtaqueCibernetico> buscarComFiltros(AtaqueFiltro filtro) {
+    public Page<AtaqueCibernetico> buscarComFiltros(AtaqueFiltro filtro, Pageable pageable) {
         if (filtro.minAnomalyScore() != null && filtro.maxAnomalyScore() != null
                 && filtro.minAnomalyScore() > filtro.maxAnomalyScore()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A pontuação mínima excede a máxima");
@@ -42,7 +45,12 @@ public class AtaqueService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O início do período excede o fim");
         }
 
-        return repository.findAll(AtaqueSpecifications.comFiltros(filtro));
+        return repository.findAll(AtaqueSpecifications.comFiltros(filtro), pageable);
+    }
+
+    @Transactional(readOnly = true)
+    public List<EstatisticaPorTipo> contarPorTipoDeAtaque() {
+        return repository.contarPorTipoDeAtaque();
     }
 
     @Transactional
