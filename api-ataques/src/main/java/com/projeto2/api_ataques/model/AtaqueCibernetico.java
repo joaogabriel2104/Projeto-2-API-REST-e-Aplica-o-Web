@@ -64,6 +64,9 @@ public class AtaqueCibernetico {
     @Column(name = "log_source")
     private String logSource;
 
+    public AtaqueCibernetico() {
+    }
+
     public Long getId() { return id; }
     public LocalDateTime getTimestamp() { return timestamp; }
     public String getSourceIpAddress() { return sourceIpAddress; }
@@ -90,4 +93,30 @@ public class AtaqueCibernetico {
     public String getFirewallLogs() { return firewallLogs; }
     public String getIdsIpsAlerts() { return idsIpsAlerts; }
     public String getLogSource() { return logSource; }
+
+    public void setTimestamp(LocalDateTime timestamp) { this.timestamp = timestamp; }
+    public void setSourceIpAddress(String sourceIpAddress) { this.sourceIpAddress = sourceIpAddress; }
+    public void setDestinationIpAddress(String destinationIpAddress) { this.destinationIpAddress = destinationIpAddress; }
+    public void setSourcePort(Integer sourcePort) { this.sourcePort = sourcePort; }
+    public void setDestinationPort(Integer destinationPort) { this.destinationPort = destinationPort; }
+    public void setProtocol(String protocol) { this.protocol = protocol; }
+    public void setPacketLength(Integer packetLength) { this.packetLength = packetLength; }
+    public void setPacketType(String packetType) { this.packetType = packetType; }
+    public void setTrafficType(String trafficType) { this.trafficType = trafficType; }
+    public void setPayloadData(String payloadData) { this.payloadData = payloadData; }
+    public void setMalwareIndicators(String malwareIndicators) { this.malwareIndicators = malwareIndicators; }
+    public void setAnomalyScores(Double anomalyScores) { this.anomalyScores = anomalyScores; }
+    public void setAlertsWarnings(String alertsWarnings) { this.alertsWarnings = alertsWarnings; }
+    public void setAttackType(String attackType) { this.attackType = attackType; }
+    public void setAttackSignature(String attackSignature) { this.attackSignature = attackSignature; }
+    public void setActionTaken(String actionTaken) { this.actionTaken = actionTaken; }
+    public void setSeverityLevel(String severityLevel) { this.severityLevel = severityLevel; }
+    public void setUserInformation(String userInformation) { this.userInformation = userInformation; }
+    public void setDeviceInformation(String deviceInformation) { this.deviceInformation = deviceInformation; }
+    public void setNetworkSegment(String networkSegment) { this.networkSegment = networkSegment; }
+    public void setGeoLocationData(String geoLocationData) { this.geoLocationData = geoLocationData; }
+    public void setProxyInformation(String proxyInformation) { this.proxyInformation = proxyInformation; }
+    public void setFirewallLogs(String firewallLogs) { this.firewallLogs = firewallLogs; }
+    public void setIdsIpsAlerts(String idsIpsAlerts) { this.idsIpsAlerts = idsIpsAlerts; }
+    public void setLogSource(String logSource) { this.logSource = logSource; }
 }
