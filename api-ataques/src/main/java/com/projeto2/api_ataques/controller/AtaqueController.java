@@ -5,13 +5,18 @@ import com.projeto2.api_ataques.dto.AtaqueRequest;
 import com.projeto2.api_ataques.model.AtaqueCibernetico;
 import com.projeto2.api_ataques.repository.EstatisticaPorTipo;
 import com.projeto2.api_ataques.service.AtaqueService;
+import com.projeto2.api_ataques.service.RelatorioService;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -27,9 +32,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/ataques")
 public class AtaqueController {
     private final AtaqueService service;
+    private final RelatorioService relatorioService;
 
-    public AtaqueController(AtaqueService service) {
+    public AtaqueController(AtaqueService service, RelatorioService relatorioService) {
         this.service = service;
+        this.relatorioService = relatorioService;
     }
 
     @GetMapping
@@ -62,6 +69,17 @@ public class AtaqueController {
     @GetMapping("/estatisticas/tipos")
     public List<EstatisticaPorTipo> estatisticasPorTipo() {
         return service.contarPorTipoDeAtaque();
+    }
+
+    @GetMapping(value = "/relatorios/por-tipo", produces = "text/csv")
+    public CompletableFuture<ResponseEntity<byte[]>> gerarRelatorioPorTipo() {
+        return relatorioService.gerarRelatorioPorTipo()
+                .thenApply(conteudo -> ResponseEntity.ok()
+                        .header(
+                                HttpHeaders.CONTENT_DISPOSITION,
+                                "attachment; filename=\"relatorio-ataques-por-tipo.csv\"")
+                        .contentType(new MediaType("text", "csv"))
+                        .body(conteudo));
     }
 
     @GetMapping("/{id}")
