@@ -1,8 +1,11 @@
 package com.projeto2.api_ataques.service;
 
+import com.projeto2.api_ataques.dto.AtaqueFiltro;
 import com.projeto2.api_ataques.dto.AtaqueRequest;
 import com.projeto2.api_ataques.model.AtaqueCibernetico;
 import com.projeto2.api_ataques.repository.AtaqueRepository;
+import com.projeto2.api_ataques.repository.AtaqueSpecifications;
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -26,6 +29,20 @@ public class AtaqueService {
         }
 
         return repository.findById(id).orElseThrow(this::naoEncontrado);
+    }
+
+    @Transactional(readOnly = true)
+    public List<AtaqueCibernetico> buscarComFiltros(AtaqueFiltro filtro) {
+        if (filtro.minAnomalyScore() != null && filtro.maxAnomalyScore() != null
+                && filtro.minAnomalyScore() > filtro.maxAnomalyScore()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A pontuação mínima excede a máxima");
+        }
+        if (filtro.timestampFrom() != null && filtro.timestampTo() != null
+                && filtro.timestampFrom().isAfter(filtro.timestampTo())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O início do período excede o fim");
+        }
+
+        return repository.findAll(AtaqueSpecifications.comFiltros(filtro));
     }
 
     @Transactional

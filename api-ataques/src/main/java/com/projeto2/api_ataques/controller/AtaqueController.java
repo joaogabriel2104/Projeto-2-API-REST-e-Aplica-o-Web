@@ -1,8 +1,11 @@
 package com.projeto2.api_ataques.controller;
 
+import com.projeto2.api_ataques.dto.AtaqueFiltro;
 import com.projeto2.api_ataques.dto.AtaqueRequest;
 import com.projeto2.api_ataques.model.AtaqueCibernetico;
 import com.projeto2.api_ataques.service.AtaqueService;
+import java.time.LocalDateTime;
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -21,6 +25,32 @@ public class AtaqueController {
 
     public AtaqueController(AtaqueService service) {
         this.service = service;
+    }
+
+    @GetMapping
+    public List<AtaqueCibernetico> buscarComFiltros(
+            @RequestParam(name = "attackType", required = false) String attackType,
+            @RequestParam(name = "protocol", required = false) String protocol,
+            @RequestParam(name = "severityLevel", required = false) String severityLevel,
+            @RequestParam(name = "actionTaken", required = false) String actionTaken,
+            @RequestParam(name = "sourceIpAddress", required = false) String sourceIpAddress,
+            @RequestParam(name = "destinationIpAddress", required = false) String destinationIpAddress,
+            @RequestParam(name = "minAnomalyScore", required = false) Double minAnomalyScore,
+            @RequestParam(name = "maxAnomalyScore", required = false) Double maxAnomalyScore,
+            @RequestParam(name = "timestampFrom", required = false) LocalDateTime timestampFrom,
+            @RequestParam(name = "timestampTo", required = false) LocalDateTime timestampTo) {
+        AtaqueFiltro filtro = new AtaqueFiltro(
+                attackType,
+                protocol,
+                severityLevel,
+                actionTaken,
+                sourceIpAddress,
+                destinationIpAddress,
+                minAnomalyScore,
+                maxAnomalyScore,
+                timestampFrom,
+                timestampTo);
+        return service.buscarComFiltros(filtro);
     }
 
     @GetMapping("/{id}")
