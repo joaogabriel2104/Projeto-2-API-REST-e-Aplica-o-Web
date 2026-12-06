@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Attacks</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+    <script src="/admin.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/"><span class="brand-mark">CA</span><span>CYBER<span class="brand-light">DATA</span></span></a>
+        <div class="language-control">
+            <label for="language" data-i18n="language">Idioma</label>
+            <select id="language" aria-label="Language">
+                <option value="pt">Português</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+    </header>
+    <main class="page">
+        <section class="intro">
+            <p class="eyebrow" data-i18n="eyebrow">PAINEL DE CONSULTA</p>
+            <h1 data-i18n="title">Ataques cibernéticos</h1>
+            <p class="subtitle" data-i18n="subtitle">Pesquise, filtre e explore os registros armazenados.</p>
+        </section>
+        <section class="panel">
+            <div class="section-heading">
+                <div><p class="eyebrow" data-i18n="accessEyebrow">ACESSO À API</p><h2 data-i18n="credentials">Credenciais</h2></div>
+                <span class="secure-tag" data-i18n="basicAuth">Basic Auth</span>
+            </div>
+            <div class="credentials-grid">
+                <label><span data-i18n="username">Usuário</span><input id="username" type="text" value="leitor" autocomplete="username"></label>
+                <label><span data-i18n="password">Senha</span><input id="password" type="password" autocomplete="current-password"></label>
+            </div>
+        </section>
+        <section class="panel">
+            <div class="section-heading"><div><p class="eyebrow" data-i18n="filtersEyebrow">CONSULTA</p><h2 data-i18n="filters">Filtros</h2></div></div>
+            <form id="filter-form" class="filters-grid">
+                <label><span data-i18n="attackType">Tipo de ataque</span><input id="attackType" name="attackType" type="text" placeholder="Malware"></label>
+                <label><span data-i18n="protocol">Protocolo</span><input id="protocol" name="protocol" type="text" placeholder="TCP"></label>
+                <label><span data-i18n="severity">Gravidade</span><input id="severityLevel" name="severityLevel" type="text" placeholder="High"></label>
+                <label><span data-i18n="sourceIp">IP de origem</span><input id="sourceIpAddress" name="sourceIpAddress" type="text"></label>
+                <div class="filter-actions">
+                    <button class="button button-primary" type="submit" data-i18n="search">Buscar registros</button>
+                    <button class="button button-secondary" id="clear-filters" type="button" data-i18n="clear">Limpar</button>
+                </div>
+            </form>
+        </section>
+        <section id="admin-panel" class="panel admin-panel" hidden>
+            <div class="section-heading">
+                <div><p class="eyebrow">ADMIN</p><h2 id="admin-title">Gerenciar registros</h2></div>
+                <button class="button button-primary" id="new-record" type="button">Novo ataque</button>
+            </div>
+            <p class="muted" id="admin-help">Apenas o perfil administrador pode criar, editar e excluir logicamente.</p>
+            <form id="attack-form" hidden>
+                <input id="record-id" type="hidden">
+                <div id="attack-fields" class="admin-grid"></div>
+                <div class="filter-actions admin-form-actions">
+                    <button class="button button-primary" id="save-record" type="submit">Salvar registro</button>
+                    <button class="button button-secondary" id="cancel-edit" type="button">Cancelar</button>
+                </div>
+            </form>
+        </section>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <section class="panel">
+            <div class="section-heading results-heading">
+                <div><p class="eyebrow" data-i18n="resultsEyebrow">BANCO DE DADOS</p><h2 data-i18n="results">Registros</h2></div>
+                <button class="button button-secondary" id="download-report" type="button" data-i18n="report">Baixar relatório CSV</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr>
+                        <th data-i18n="id">ID</th><th data-i18n="timestamp">Data e hora</th>
+                        <th data-i18n="source">Origem</th><th data-i18n="destination">Destino</th>
+                        <th data-i18n="attack">Ataque</th><th data-i18n="severity">Gravidade</th><th data-i18n="action">Ação</th><th id="manage-heading" hidden>Gerenciar</th>
+                    </tr></thead>
+                    <tbody id="records"><tr><td class="empty-cell" colspan="8" data-i18n="empty">Informe as credenciais e faça uma busca.</td></tr></tbody>
+                </table>
+            </div>
+            <div class="pagination">
+                <span id="page-info" data-i18n="pageInfo">Página 0 de 0 · 0 registros</span>
+                <div class="pagination-actions">
+                    <button class="button button-secondary" id="previous" type="button" disabled data-i18n="previous">Anterior</button>
+                    <button class="button button-secondary" id="next" type="button" disabled data-i18n="next">Próxima</button>
+                </div>
+            </div>
+        </section>
+        <section class="panel">
+            <div class="section-heading"><div><p class="eyebrow" data-i18n="statsEyebrow">VISÃO GERAL</p><h2 data-i18n="stats">Ataques por tipo</h2></div></div>
+            <div id="stats" class="stats-grid"><p class="muted" data-i18n="statsHint">As estatísticas aparecem após a primeira busca.</p></div>
+        </section>
+        <footer data-i18n="footer">Projeto acadêmico · API REST de ataques cibernéticos</footer>
+    </main>
+</body>
+</html>

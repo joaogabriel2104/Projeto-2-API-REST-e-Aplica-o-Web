@@ -8,6 +8,7 @@ import com.projeto2.api_ataques.service.AtaqueService;
 import com.projeto2.api_ataques.service.RelatorioService;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -64,6 +65,11 @@ public class AtaqueController {
                 timestampFrom,
                 timestampTo);
         return service.buscarComFiltros(filtro, pageable);
+    }
+
+    @GetMapping("/admin/acesso")
+    public Map<String, String> verificarAcessoAdministrador() {
+        return Map.of("role", "ADMIN");
     }
 
     @GetMapping("/estatisticas/tipos")
